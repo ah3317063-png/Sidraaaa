@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sidra</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+  body { background:#fce4ec; display:flex; justify-content:center; align-items:center; height:100vh; overflow:hidden; position:relative; }
+
+  .slider-container { width:90%; max-width:700px; height:80%; background:#fff0f5; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.2); position:relative; display:flex; flex-direction:column; }
+
+  .slide { width:100%; height:100%; position:absolute; display:flex; justify-content:center; align-items:center; flex-direction:column; transition: all 0.8s ease; opacity:0; transform: translateX(100%); padding:20px; text-align:center; }
+  .slide.active { opacity:1; transform: translateX(0); }
+
+  h1 { font-size:2em; color:#ff4081; text-align:center; margin-bottom:20px; }
+  p { font-size:1.2em; color:#333; text-align:center; margin:10px 0; line-height:1.5; }
+  button { padding:10px 25px; background:#ff4081; color:#fff; border:none; border-radius:10px; cursor:pointer; font-size:1em; margin-top:20px; position:relative; overflow:hidden; }
+
+  /* Slide1 ptakhay effect */
+  .blast { position:absolute; width:10px; height:10px; background:yellow; border-radius:50%; animation:blast 0.6s ease-out forwards; }
+  @keyframes blast { 0% {transform: scale(1); opacity:1;} 50% {transform: scale(1.5); opacity:0.7;} 100% {transform: scale(1); opacity:0;} }
+
+  #slide1 p.bottom { margin-top:30px; font-size:1.3em; }
+
+  /* Slide 2 boxes */
+  #slide2 { background:#ffe4e1; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:15px; padding:30px; }
+  .box { width:150px; height:100px; background:linear-gradient(135deg,#ffdde1,#ff5ee0); border-radius:15px; display:flex; justify-content:center; align-items:center; font-size:1.2em; font-weight:bold; color:#fff; text-align:center; padding:10px; box-shadow:0 5px 15px rgba(0,0,0,0.3); }
+
+  /* Slide 3 message + falling emojis */
+  #slide3 { background:#f8bbd0; border-radius:20px; padding:30px; position:relative; overflow:hidden; }
+  .emoji { position:absolute; font-size:1.5em; animation:fall 4s linear infinite; }
+  @keyframes fall { 0% {top:-2%;} 100% {top:100%;} }
+</style>
+</head>
+<body>
+
+<div class="slider-container">
+  <!-- Slide 1 -->
+  <div class="slide active" id="slide1">
+    <h1>🎉 Happy Birthday, Sidra! 🎉</h1>
+    <p>Click below to see your special surprise!</p>
+    <button onclick="nextSlide(); createBlast(event)">Open 🎁</button>
+    <p class="bottom">Sidra Meesni 🥰</p>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" id="slide2">
+    <div class="box">Happy Birthday</div>
+    <div class="box">Sidra Madam</div>
+    <div class="box">Hamza ki taraf se</div>
+    <div class="box">Happy Birthday</div> <!-- again removed -->
+    <div class="box">Kesa laga Mera</div>
+    <div class="box">Birthday wish</div>
+    <button onclick="nextSlide()" style="margin-top:30px;">Next ➡️</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" id="slide3">
+    <h1>Wish from Hamza 🎉</h1>
+    <p>Hey Sidra! 🥰<br>
+    Happy Birthday! I hope your day is filled with laughter, joy, and lots of fun surprises.<br>
+    May Allah bless you with endless happiness and keep you smiling every day.<br>
+    I'm so glad to have you as a friend and wish you the best for today and always! 💖</p>
+    <button onclick="alert('Birthday wish sent from Hamza! 🎁')">Send Message</button>
+  </div>
+</div>
+
+<script>
+let currentSlide = 1;
+function nextSlide() {
+  document.getElementById('slide'+currentSlide).classList.remove('active');
+  currentSlide++;
+  if(currentSlide > 3) currentSlide = 1;
+  document.getElementById('slide'+currentSlide).classList.add('active');
+}
+
+// Slide 1 ptakhay
+function createBlast(e){
+  for(let i=0;i<10;i++){
+    const blast=document.createElement('div');
+    blast.className='blast';
+    blast.style.left = `${Math.random()*100}%`;
+    blast.style.top = `${Math.random()*100}%`;
+    document.getElementById('slide1').appendChild(blast);
+    setTimeout(()=>{blast.remove();},600);
+  }
+}
+
+// Slide 3 falling emojis
+function createEmoji(){
+  const slide3 = document.getElementById('slide3');
+  for(let i=0;i<6;i++){
+    const emoji=document.createElement('div');
+    emoji.className='emoji';
+    emoji.innerText='🥰';
+    emoji.style.left = `${Math.random()*90}%`;
+    emoji.style.fontSize = `${Math.random()*20 + 15}px`;
+    slide3.appendChild(emoji);
+    setTimeout(()=>{emoji.remove();},4000);
+  }
+}
+setInterval(()=>{
+  const slide3 = document.getElementById('slide3');
+  if(slide3.classList.contains('active')){
+    createEmoji();
+  }
+},800);
+
+</script>
+
+</body>
+</html>
